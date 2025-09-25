@@ -1,0 +1,35 @@
+import React, { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+
+// WebAR React component
+// - Uses A-Frame + AR.js for markerless AR on supported devices
+// - Provides interactive controls to toggle field visualization (lines / particles)
+// - Includes simple animation of magnetic field lines and moving charged particles
+// Note: This is a single-file React component intended for inclusion in a modern app.
+// Tailwind CSS classes are used for styling (no Tailwind import here — assume the app already has Tailwind).
+
+export default function WebARMagneticField() {
+  const [showLines, setShowLines] = useState(true);
+  const [showParticles, setShowParticles] = useState(true);
+  const [speed, setSpeed] = useState(1);
+  const arSceneRef = useRef(null);
+
+  useEffect(() => {
+    // Dynamically add A-Frame and AR.js scripts if they are not present.
+    // This keeps the component self-contained for embedding into pages.
+    const addScript = (src, id) => {
+      if (document.getElementById(id)) return;
+      const s = document.createElement("script");
+      s.src = src;
+      s.id = id;
+      s.async = false;
+      document.head.appendChild(s);
+    };
+
+    addScript("https://aframe.io/releases/1.4.2/aframe.min.js", "aframe-lib");
+    // AR.js (aframe integration) for basic markerless AR
+    addScript("https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar.js", "arjs-lib");
+
+    return () => {
+      // Intentionally do not remove scripts to avoid reloading issues on route changes.
+ 
